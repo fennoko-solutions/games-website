@@ -1,0 +1,41 @@
+@font-face { font-family: "Fennoko"; font-weight: 700; font-display: swap; src: url("/fonts/Fennoko-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Fennoko"; font-weight: 300; font-display: swap; src: url("/fonts/Fennoko-Light.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url("/fonts/Manrope.woff2") format("woff2"); }
+
+:root { color-scheme: dark; --line: #2b2b2b; --muted: #b0b0b0; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; background: #000; color: #fff; font: 1.0625rem/1.6 "Manrope", system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+h1, h2 { margin: 0; font-family: "Fennoko", "Barlow Condensed", sans-serif; font-weight: 700; line-height: 1.05; text-wrap: balance; }
+
+header, main, footer { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+header { padding-block: 1.75rem; }
+header a { display: inline-block; }
+main { flex: 1; padding-bottom: 5rem; }
+footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; padding-block: 1.75rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
+footer span { margin-right: auto; }
+footer a { padding-block: 0.35rem; }
+
+.banner { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 1rem; }
+.game { display: block; text-decoration: none; }
+.game h2 { margin-top: 1.5rem; font-size: 2.25rem; }
+.game p { margin: 0.35rem 0 0; color: var(--muted); }
+.game:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.intro { display: grid; gap: 1.25rem 4rem; margin-block: 2.5rem 3.5rem; }
+.intro h1 { font-size: clamp(2.5rem, 6vw, 3.75rem); }
+.intro p { margin: 0; max-width: 38rem; }
+.status { margin-top: 1rem !important; font-weight: 600; }
+@media (min-width: 50rem) { .intro { grid-template-columns: 1fr 1.3fr; } }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 40vw), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.shots img { width: 100%; border-radius: 0.75rem; }
+
+.text { max-width: 44rem; margin-inline: 0; }
+.text h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); }
+.text h2 { margin-top: 2.75rem; font-size: 1.625rem; }
+.text p, .text ul { margin: 0.85rem 0 0; }
+.text ul { padding-left: 1.2rem; }
+.text .updated { color: var(--muted); }
