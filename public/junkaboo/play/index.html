@@ -24,7 +24,6 @@
         position: relative;
         width: var(--width);
         height: min(100dvh, 1600px);
-        background: var(--ink);
         container-type: size;
       }
 
@@ -51,11 +50,14 @@
 
       #home, #help { display: none; }
 
-      /* Room beside the game: the town goes there, and what a mouse and keyboard can do. */
-      @media (min-aspect-ratio: 5/4) and (min-width: 56rem) {
+      /* Any room beside the game shows the town, right up to its edge. */
+      @media (min-aspect-ratio: 9/16) {
         body { background: linear-gradient(rgb(35 55 68 / .3), rgb(35 55 68 / .3)), var(--ink) url("TemplateData/town.webp") center / cover; }
-        #stage { box-shadow: 0 0 0 6px var(--ink), 0 0 70px rgb(0 0 0 / .55); }
+        #stage { box-shadow: 0 0 3rem rgb(0 0 0 / .6); }
+      }
 
+      /* Enough room to tell what a mouse and keyboard can do. */
+      @media (min-aspect-ratio: 5/4) and (min-width: 56rem) {
         #home, #help { position: fixed; box-sizing: border-box; }
         #home { display: block; top: 1.5rem; left: 1.5rem; padding: .7rem 1rem; background: var(--ink); border-radius: .5rem; }
         #home img { display: block; height: 1.25rem; }
