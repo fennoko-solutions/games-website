@@ -2,24 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#233744">
-    <title>JUNKABOO</title>
-    <link rel="icon" href="TemplateData/icon.jpg">
+    <title>Play JUNKABOO</title>
+    <meta name="description" content="One small robot, one hammer and a harbour town buried in junk. Play JUNKABOO in your browser.">
+    <meta property="og:image" content="https://games.fennoko.com/junkaboo/images/share.jpg">
+    <link rel="icon" href="TemplateData/puddle.jpg">
+    <link rel="apple-touch-icon" href="TemplateData/puddle.jpg">
     <style>
-      /* Colours are from Palette.cs: Ink, Concrete and Mustard. */
-      :root { --ink: #233744; --concrete: #F2E9D9; --mustard: #E6B956; }
+      @font-face { font-family: Oswald; font-weight: 700; src: url("TemplateData/Oswald-Bold.ttf") format("truetype"); font-display: swap; }
+
+      /* Colours are from the game's Palette.cs: Ink, Concrete and Mustard. */
+      :root { --ink: #233744; --concrete: #F2E9D9; --mustard: #E6B956; --mustard-dark: #C99A3B; }
 
       html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
-      body { display: grid; place-items: center; background: radial-gradient(circle, #2E4757, #16242D); }
+      body { display: grid; place-items: center; background: var(--ink); font: 700 1.125rem/1.35 Oswald, sans-serif; letter-spacing: .015em; color: var(--concrete); }
 
       /* Up to 900x1600, shrunk to fit. A screen narrower than that shape, such as a phone, is filled edge to edge. */
       #stage {
+        --width: min(100vw, 900px, 100dvh * 900 / 1600);
         position: relative;
-        width: min(100vw, 900px, 100dvh * 900 / 1600);
+        width: var(--width);
         height: min(100dvh, 1600px);
         background: var(--ink);
-        box-shadow: 0 0 60px rgb(0 0 0 / .45);
         container-type: size;
       }
 
@@ -27,39 +32,90 @@
 
       #loading {
         position: absolute; inset: 0;
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7cqw;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6cqw;
         background: var(--ink);
         transition: opacity .4s;
         pointer-events: none;
       }
       #loading.done { opacity: 0; }
-      #loading img { width: 44cqw; border-radius: 22%; box-shadow: 0 2cqw 6cqw rgb(0 0 0 / .35); }
+      #loading img { width: 48cqw; border-radius: 22%; box-shadow: 0 2cqw 6cqw rgb(0 0 0 / .35); }
 
       #track { width: 56cqw; height: 3cqw; padding: .8cqw; border: .5cqw solid var(--concrete); border-radius: 1.4cqw; }
       #bar {
         width: 0; height: 100%; border-radius: .6cqw;
-        background: repeating-linear-gradient(-45deg, var(--mustard) 0 2.4cqw, #C99A3B 2.4cqw 4.8cqw);
-        transition: width .2s;
+        background: repeating-linear-gradient(-45deg, var(--mustard) 0 2.4cqw, var(--mustard-dark) 2.4cqw 4.8cqw);
+      }
+      #status { margin: 0; font-size: max(1rem, 3.4cqw); font-variant-numeric: tabular-nums; }
+
+      #error { max-width: 76cqw; margin: 0; font: 600 16px/1.4 system-ui, sans-serif; text-align: center; white-space: pre-line; overflow-wrap: anywhere; }
+
+      #home, #help { display: none; }
+
+      /* Room beside the game: the town goes there, and what a mouse and keyboard can do. */
+      @media (min-aspect-ratio: 5/4) and (min-width: 56rem) {
+        body { background: linear-gradient(rgb(35 55 68 / .3), rgb(35 55 68 / .3)), var(--ink) url("TemplateData/town.webp") center / cover; }
+        #stage { box-shadow: 0 0 0 6px var(--ink), 0 0 70px rgb(0 0 0 / .55); }
+
+        #home, #help { position: fixed; box-sizing: border-box; }
+        #home { display: block; top: 1.5rem; left: 1.5rem; padding: .7rem 1rem; background: var(--ink); border-radius: .5rem; }
+        #home img { display: block; height: 1.25rem; }
+
+        #help {
+          display: grid; gap: .9rem; justify-items: start;
+          right: 1.5rem; bottom: 1.5rem;
+          max-width: min(17rem, (100vw - 100dvh * 900 / 1600) / 2 - 3rem);
+          padding: 1.1rem 1.25rem 1.25rem;
+          background: var(--ink); border-radius: .5rem;
+        }
+        #help p { margin: 0; text-wrap: balance; }
       }
 
-      #error { max-width: 76cqw; margin: 0; color: var(--concrete); font: 600 16px/1.4 system-ui, sans-serif; text-align: center; white-space: pre-line; overflow-wrap: anywhere; }
+      button {
+        padding: .5rem 1.1rem; border: 0; border-bottom: 4px solid var(--mustard-dark); border-radius: .4rem;
+        background: var(--mustard); color: var(--ink); font: inherit; cursor: pointer;
+      }
+      button:hover { background: #F0C96E; }
+      button:active { border-bottom-width: 0; margin-top: 4px; }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--concrete); outline-offset: 3px; }
+
+      @media (prefers-reduced-motion: reduce) { #loading { transition: none; } }
     </style>
   </head>
   <body>
-    <div id="stage">
-      <canvas id="unity-canvas" width="900" height="1600" tabindex="-1"></canvas>
+    <a id="home" href="/junkaboo/"><img src="/logo.svg" alt="Fennoko Games"></a>
+    <main id="stage">
+      <canvas id="unity-canvas" width="900" height="1600" tabindex="-1" aria-label="JUNKABOO"></canvas>
       <div id="loading">
-        <img src="TemplateData/icon.jpg" alt="JUNKABOO">
+        <img src="TemplateData/puddle.jpg" alt="">
         <div id="track" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div>
+        <p id="status">Loading</p>
         <p id="error" role="alert" hidden></p>
       </div>
-    </div>
+    </main>
+    <aside id="help">
+      <p>Drag to drive, or use WASD or the arrow keys.</p>
+      <button id="fullscreen" type="button" hidden>Full screen</button>
+    </aside>
     <script src="Build/13b106609a79090056ddf78ff026ee62.loader.js"></script>
     <script>
       const loading = document.querySelector("#loading");
       const track = document.querySelector("#track");
       const bar = document.querySelector("#bar");
+      const status = document.querySelector("#status");
       const error = document.querySelector("#error");
+      const canvas = document.querySelector("#unity-canvas");
+      const fullscreen = document.querySelector("#fullscreen");
+
+      // The whole page and not the canvas, so that the game keeps its upright shape.
+      fullscreen.hidden = !document.fullscreenEnabled;
+      fullscreen.addEventListener("click", () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen();
+        canvas.focus();
+      });
+      document.addEventListener("fullscreenchange", () => {
+        fullscreen.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+      });
 
       function showProgress(progress) {
         const percent = Math.round(progress * 100);
@@ -69,9 +125,18 @@
 
       function showError(message) {
         track.hidden = true;
+        status.hidden = true;
         error.textContent = `The game could not start.\n${String(message).replaceAll("<br>", "\n")}`;
         error.hidden = false;
       }
+
+      function showDownload(bytes, total) {
+        showProgress(bytes / total);
+        status.textContent = `Loading ${Math.round(bytes / 1e6)} of ${Math.round(total / 1e6)} MB`;
+      }
+
+      /** Resolves once what was changed before is on the screen. */
+      const painted = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
       const received = [0, 0, 0];
       const sizes = [0, 0, 0];
@@ -84,8 +149,7 @@
         const counter = new TransformStream({
           transform(chunk, controller) {
             received[index] += chunk.length;
-            const total = sizes[0] + sizes[1] + sizes[2];
-            if (sizes.every(Boolean)) showProgress(0.9 * (received[0] + received[1] + received[2]) / total);
+            if (sizes.every(Boolean)) showDownload(received[0] + received[1] + received[2], sizes[0] + sizes[1] + sizes[2]);
             controller.enqueue(chunk);
           },
         });
@@ -97,20 +161,25 @@
         unpack("Build/5fbb71f3b8fd46cd52995c4c68ff91fc.data.gz", "application/octet-stream", 0),
         unpack("Build/8c19985536a5c66408c67990c69d176e.framework.js.gz", "text/javascript", 1),
         unpack("Build/18891dfa05d8a39df98bbbaca7f5c9b8.wasm.gz", "application/wasm", 2),
-      ]).then(([dataUrl, frameworkUrl, codeUrl]) => createUnityInstance(document.querySelector("#unity-canvas"), {
-        arguments: [],
-        dataUrl,
-        frameworkUrl,
-        codeUrl,
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "DefaultCompany",
-        productName: "JUNKABOO",
-        productVersion: "0.1.0",
-        // Unity reports a missing or badly served file here, and does not reject the promise for it.
-        showBanner: (message, type) => type === "error" ? showError(message) : console.warn(message),
-        // The addresses above are new on every visit, so Unity's own cache would only fill up.
-        cacheControl: () => "no-store",
-      }, progress => showProgress(0.9 + 0.1 * progress))).then(() => {
+      ]).then(async ([dataUrl, frameworkUrl, codeUrl]) => {
+        // Unity holds up the page while it starts.
+        status.textContent = "Starting the game";
+        await painted();
+        await createUnityInstance(canvas, {
+          arguments: [],
+          dataUrl,
+          frameworkUrl,
+          codeUrl,
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "DefaultCompany",
+          productName: "JUNKABOO",
+          productVersion: "0.1.0",
+          // Unity reports a missing or badly served file here, and does not reject the promise for it.
+          showBanner: (message, type) => type === "error" ? showError(message) : console.warn(message),
+          // The addresses above are new on every visit, so Unity's own cache would only fill up.
+          cacheControl: () => "no-store",
+        });
+        await painted();
         loading.classList.add("done");
       }).catch(showError);
     </script>

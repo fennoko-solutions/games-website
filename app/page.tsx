@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Home() {
@@ -13,16 +12,15 @@ export default function Home() {
           <Card className="[--card-spacing:--spacing(6)]">
             <Image
               src="/junkaboo/images/title.webp"
-              alt="JUNKABOO: a small robot stands in a clean town square at night, with a lighthouse behind it"
+              alt="JUNKABOO: a small robot holds up its hammer in front of a town buried in junk"
               width={1920}
               height={1080}
               preload
             />
-            <CardHeader className="gap-3">
+            <CardHeader>
               <CardTitle>
                 <h2 className="text-4xl decoration-2 underline-offset-4 group-hover:underline">JUNKABOO</h2>
               </CardTitle>
-              <Badge variant="secondary">Coming soon to iPhone and iPad</Badge>
             </CardHeader>
           </Card>
         </Link>
